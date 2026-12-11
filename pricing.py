@@ -28,21 +28,32 @@ def subtotal(items: Iterable[Item]) -> int:
 
 
 def discount(amount: int) -> int:
-    """割引額。"""
+    """割引額。
+
+    amount が DISCOUNT_THRESHOLD 円以上なら DISCOUNT_PERCENT % を割り引く。
+    1円未満は切り捨て。閾値未満なら 0。
+    """
     if amount >= DISCOUNT_THRESHOLD:
         return amount * DISCOUNT_PERCENT // 100
     return 0
 
 
 def shipping(amount: int) -> int:
-    """送料。0円の注文は送料なし。"""
+    """送料。
+
+    amount が 0 円、または FREE_SHIPPING_THRESHOLD 円以上なら無料（0）。
+    それ以外は SHIPPING_FEE 円。
+    """
     if amount == 0 or amount >= FREE_SHIPPING_THRESHOLD:
         return 0
     return SHIPPING_FEE
 
 
 def calc_total(items: Iterable[Item]) -> int:
-    """支払総額（割引・送料込み）。"""
+    """支払総額（割引・送料込み）。
+
+    小計で割引を判定し、送料は割引後の金額で判定する。
+    """
     sub_total = subtotal(items)
     discounted = sub_total - discount(sub_total)
     return discounted + shipping(discounted)
