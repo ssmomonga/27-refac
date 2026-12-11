@@ -1,4 +1,5 @@
 """注文金額の計算（例）。架空のオンラインショップの料金ルール。"""
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 DISCOUNT_THRESHOLD = 10_000  # 小計がこの金額以上なら割引
@@ -14,7 +15,7 @@ class Item:
     quantity: int
 
 
-def subtotal(items):
+def subtotal(items: Iterable[Item]) -> int:
     total = 0
     for item in items:
         if item.unit_price < 0 or item.quantity < 0:
@@ -23,19 +24,19 @@ def subtotal(items):
     return total
 
 
-def discount(amount):
+def discount(amount: int) -> int:
     if amount >= DISCOUNT_THRESHOLD:
         return amount * DISCOUNT_PERCENT // 100
     return 0
 
 
-def shipping(amount):
+def shipping(amount: int) -> int:
     if amount == 0 or amount >= FREE_SHIPPING_THRESHOLD:
         return 0
     return SHIPPING_FEE
 
 
-def calc_total(items):
+def calc_total(items: Iterable[Item]) -> int:
     sub = subtotal(items)
     after = sub - discount(sub)
     return after + shipping(after)
