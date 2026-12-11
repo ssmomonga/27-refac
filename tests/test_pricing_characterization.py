@@ -16,7 +16,7 @@ from pricing import Item, calc_total, discount, shipping, subtotal
 def test_constants():
     assert pricing.DISCOUNT_THRESHOLD == 10_000
     assert pricing.DISCOUNT_PERCENT == 10
-    assert pricing.FREE_SHIPPING_THRESHOLD == 5_000
+    assert pricing.FREE_SHIPPING_THRESHOLD == 6_000
     assert pricing.SHIPPING_FEE == 500
 
 
@@ -89,8 +89,8 @@ def test_discount(amount, expected):
 @pytest.mark.parametrize("amount, expected", [
     (0, 0),
     (1, 500),
-    (4_999, 500),
-    (5_000, 0),
+    (5_999, 500),
+    (6_000, 0),
     (9_000, 0),
 ])
 def test_shipping(amount, expected):
@@ -101,8 +101,8 @@ def test_shipping(amount, expected):
 
 @pytest.mark.parametrize("price, expected", [
     (1, 501),
-    (4_999, 5_499),     # 送料無料の1円手前
-    (5_000, 5_000),
+    (5_999, 6_499),     # 送料無料の1円手前
+    (6_000, 6_000),
     (10_009, 9_009),    # 割引 1,000.9 → 1,000
     (10_010, 9_009),    # 割引 1,001
     (100_000, 90_000),

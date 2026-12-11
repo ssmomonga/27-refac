@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 DISCOUNT_THRESHOLD = 10_000  # 小計がこの金額以上なら割引
 DISCOUNT_PERCENT = 10  # 割引率（%）。1円未満は切り捨て
-FREE_SHIPPING_THRESHOLD = 5_000  # 割引後がこの金額以上なら送料無料
+FREE_SHIPPING_THRESHOLD = 6_000  # 割引後がこの金額以上なら送料無料
 SHIPPING_FEE = 500
 
 
