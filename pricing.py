@@ -15,13 +15,14 @@ class Item:
     quantity: int
 
 
+def _line_total(item: Item) -> int:
+    if item.unit_price < 0 or item.quantity < 0:
+        raise ValueError(f"負の値は使えません: {item.name}")
+    return item.unit_price * item.quantity
+
+
 def subtotal(items: Iterable[Item]) -> int:
-    total = 0
-    for item in items:
-        if item.unit_price < 0 or item.quantity < 0:
-            raise ValueError(f"負の値は使えません: {item.name}")
-        total += item.unit_price * item.quantity
-    return total
+    return sum(_line_total(item) for item in items)
 
 
 def discount(amount: int) -> int:
