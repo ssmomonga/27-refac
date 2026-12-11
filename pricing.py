@@ -38,6 +38,6 @@ def shipping(amount: int) -> int:
 
 
 def calc_total(items: Iterable[Item]) -> int:
-    sub = subtotal(items)
-    after = sub - discount(sub)
-    return after + shipping(after)
+    sub_total = subtotal(items)
+    discounted = sub_total - discount(sub_total)
+    return discounted + shipping(discounted)
