@@ -16,28 +16,33 @@ class Item:
 
 
 def _line_total(item: Item) -> int:
+    """明細1行の金額（単価×数量）。単価か数量が負なら ValueError。"""
     if item.unit_price < 0 or item.quantity < 0:
         raise ValueError(f"負の値は使えません: {item.name}")
     return item.unit_price * item.quantity
 
 
 def subtotal(items: Iterable[Item]) -> int:
+    """全明細の合計金額。負の値を含む明細があれば ValueError。"""
     return sum(_line_total(item) for item in items)
 
 
 def discount(amount: int) -> int:
+    """割引額。DISCOUNT_THRESHOLD 円以上なら DISCOUNT_PERCENT %（1円未満切り捨て）。"""
     if amount >= DISCOUNT_THRESHOLD:
         return amount * DISCOUNT_PERCENT // 100
     return 0
 
 
 def shipping(amount: int) -> int:
+    """送料。0円、または FREE_SHIPPING_THRESHOLD 円以上なら無料。"""
     if amount == 0 or amount >= FREE_SHIPPING_THRESHOLD:
         return 0
     return SHIPPING_FEE
 
 
 def calc_total(items: Iterable[Item]) -> int:
+    """支払総額。小計から割引し、割引後の金額で送料を判定して加える。"""
     sub_total = subtotal(items)
     discounted = sub_total - discount(sub_total)
     return discounted + shipping(discounted)
